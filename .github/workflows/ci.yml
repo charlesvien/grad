@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - main
+      - ci/cargo-cache-**
   workflow_dispatch:
 
 permissions:
