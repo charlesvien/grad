@@ -117,7 +117,7 @@ jobs:
           retention-days: 7
 
       - name: Save the Rust build cache
-        if: github.ref == 'refs/heads/main' && steps.rust-cache.outputs.hit != 'true'
+        if: github.ref == 'refs/heads/ci/cargo-cache-after' && steps.rust-cache.outputs.hit != 'true'
         uses: ./.github/actions/rust-cache
         with:
           name: server-api
@@ -198,7 +198,7 @@ jobs:
           files: server/trainer/coverage.xml
 
       - name: Save the Rust build cache
-        if: github.ref == 'refs/heads/main' && steps.rust-cache.outputs.hit != 'true'
+        if: github.ref == 'refs/heads/ci/cargo-cache-after' && steps.rust-cache.outputs.hit != 'true'
         uses: ./.github/actions/rust-cache
         with:
           name: server-bins
@@ -360,7 +360,7 @@ jobs:
           GRAD_BIN="$PWD/target/debug/grad" tests/native/smoke.sh
 
       - name: Save the Rust build cache
-        if: github.ref == 'refs/heads/main' && steps.rust-cache.outputs.hit != 'true'
+        if: github.ref == 'refs/heads/ci/cargo-cache-after' && steps.rust-cache.outputs.hit != 'true'
         uses: ./.github/actions/rust-cache
         with:
           name: native-macos
@@ -488,7 +488,7 @@ jobs:
           files: lcov.info
 
       - name: Save the Rust build cache
-        if: github.ref == 'refs/heads/main' && steps.rust-cache.outputs.hit != 'true'
+        if: github.ref == 'refs/heads/ci/cargo-cache-after' && steps.rust-cache.outputs.hit != 'true'
         uses: ./.github/actions/rust-cache
         with:
           name: rust
@@ -573,7 +573,7 @@ jobs:
         run: tests/helm/smoke.sh
 
       - name: Save the Rust build cache
-        if: github.ref == 'refs/heads/main' && steps.rust-cache.outputs.hit != 'true'
+        if: github.ref == 'refs/heads/ci/cargo-cache-after' && steps.rust-cache.outputs.hit != 'true'
         uses: ./.github/actions/rust-cache
         with:
           name: cli
